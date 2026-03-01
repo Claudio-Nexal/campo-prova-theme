@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Sparkle Morph – Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        /* Hero con blob morph */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero__blob {
+            position: absolute;
+            width: 80vmin;
+            height: 80vmin;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            max-width: 600px;
+            max-height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            filter: blur(60px);
+            opacity: 0.8;
+            transform-origin: center;
+            transition: clip-path 0.1s linear;
+        }
+
+        .hero__blob::before {
+            content: '';
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Sparkle particles container */
+        .sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(167, 139, 250, 0.6);
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero__title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero__subtitle {
+            font-size: 1.25rem;
+            color: #a1a1aa;
+            max-width: 40ch;
+            margin: 0 auto;
+        }
+
+        /* Sezioni di contenuto per far scrollare */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: rgba(24, 24, 27, 0.5);
+        }
+
+        .section__content {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .section__title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section__text {
+            color: #a1a1aa;
+            line-height: 1.7;
+        }
+
+        /* Blob decorativo in sezione */
+        .section__blob {
+            position: absolute;
+            width: 50vmin;
+            height: 50vmin;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(139, 92, 246, 0.2) 100%);
+            filter: blur(40px);
+            opacity: 0;
+        }
+
+        .section:nth-child(3) .section__blob {
+            top: 20%;
+            right: 10%;
+        }
+
+        .section:nth-child(4) .section__blob {
+            bottom: 20%;
+            left: 10%;
+        }
+
+        .section:nth-child(5) .section__blob {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+
+    <section class="hero">
+        <div class="hero__blob" id="blob"></div>
+        <div class="hero__content">
+            <h1 class="hero__title">Scroll Sparkle Morph</h1>
+            <p class="hero__subtitle">Scrolla verso il basso per vedere l'effetto blob morph e le particelle sparkle legate allo scroll</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section__blob" data-blob></div>
+        <div class="section__content">
+            <h2 class="section__title">Forme che si trasformano</h2>
+            <p class="section__text">Il blob viola sopra cambia forma mentre scorri. Usa clip-path animato con GSAP ScrollTrigger per un effetto fluido a 60fps.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section__blob" data-blob></div>
+        <div class="section__content">
+            <h2 class="section__title">Particelle Sparkle</h2>
+            <p class="section__text">Le particelle brillanti appaiono e si intensificano in base alla posizione dello scroll, creando un effetto magico.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section__blob" data-blob></div>
+        <div class="section__content">
+            <h2 class="section__title">Inspirato da Shopify</h2>
+            <p class="section__text">Questo effetto replica lo stile della pagina Shopify Editions Winter '26, combinando morph e sparkle in un'unica esperienza.</p>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- BLOB MORPH: clip-path che cambia con lo scroll ---
+        const blob = document.getElementById('blob');
+        
+        const blobShapes = [
+            'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+            'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)',
+            'polygon(50% 0%, 80% 10%, 100% 35%, 100% 65%, 80% 90%, 50% 100%, 20% 90%, 0% 65%, 0% 35%, 20% 10%)',
+            'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)',
+            'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
+            'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
+        ];
+
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: 'body',
+                start: 'top top',
+                end: '+=400%',
+                scrub: 1
+            }
+        })
+        .to(blob, {
+            clipPath: blobShapes[1],
+            scale: 1.1,
+            duration: 1
+        }, 0)
+        .to(blob, {
+            clipPath: blobShapes[2],
+            scale: 0.9,
+            x: 50,
+            duration: 1
+        }, 0.25)
+        .to(blob, {
+            clipPath: blobShapes[3],
+            scale: 1.2,
+            x: 0,
+            y: 30,
+            duration: 1
+        }, 0.5)
+        .to(blob, {
+            clipPath: blobShapes[4],
+            scale: 0.85,
+            x: -30,
+            y: 0,
+            duration: 1
+        }, 0.75)
+        .to(blob, {
+            clipPath: blobShapes[5],
+            scale: 1,
+            x: 0,
+            y: 0,
+            duration: 1
+        }, 1);
+
+        // --- SPARKLE PARTICLES ---
+        const sparklesContainer = document.getElementById('sparkles');
+        const sparkleCount = 60;
+        const sparkles = [];
+
+        for (let i = 0; i < sparkleCount; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.setProperty('--delay', Math.random() * 0.5 + 's');
+            sparklesContainer.appendChild(sparkle);
+            sparkles.push({
+                el: sparkle,
+                baseX: Math.random() * 100,
+                baseY: Math.random() * 100
+            });
+        }
+
+        // Sparkle opacity/scale legato allo scroll
+        const sparkleProgress = [];
+        sparkles.forEach((_, i) => {
+            sparkleProgress[i] = 0.3 + (i / sparkleCount) * 0.4;
+        });
+
+        ScrollTrigger.create({
+            trigger: 'body',
+            start: 'top top',
+            end: '+=300%',
+            scrub: 0.5,
+            onUpdate: (self) => {
+                const progress = self.progress;
+                sparkles.forEach((s, i) => {
+                    const threshold = sparkleProgress[i];
+                    const sparkProgress = Math.max(0, Math.min(1, (progress - threshold * 0.5) / 0.5));
+                    const opacity = sparkProgress * 0.9;
+                    const scale = 0.1 + sparkProgress * 1.5;
+                    gsap.set(s.el, {
+                        opacity,
+                        scale,
+                        xPercent: -50,
+                        yPercent: -50
+                    });
+                });
+            }
+        });
+
+        // --- BLOB nelle sezioni: fade in quando entrano in view ---
+        gsap.utils.toArray('[data-blob]').forEach((blobEl, i) => {
+            gsap.fromTo(blobEl, 
+                { opacity: 0, scale: 0.5 },
+                { 
+                    opacity: 0.6, 
+                    scale: 1,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: blobEl.parentElement,
+                        start: 'top 80%',
+                        end: 'top 50%',
+                        scrub: 1
+                    }
+                }
+            );
+        });
+    </script>
+</body>
+</html>

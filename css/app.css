@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* OpenSans Font Family */
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-Semibold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-SemiboldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-BoldItalic.ttf') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url('../../fonts/OpenSans-ExtraBoldItalic.ttf') format('truetype');
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Leabo Font Family */
+@font-face {
+    font-family: 'Leabo';
+    src: url('../../fonts/Leabo.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Leabo';
+    src: url('../../fonts/Leabo.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: 'OpenSans', sans-serif !important;
+}
+
+strong{
+    font-weight: 700;
+}
+
+.form-field{
+    border-radius: 30px;
+    background-color: #F4F4F4;
+    padding: 1rem;
+}
+
+.form-field-select{
+    border-radius: 30px;
+    background-color: #0C75BB;
+    padding: 1rem;
+    color: white;
+}
+
+.nf-field-element {
+    position: relative;
+}
+
+/* Mostra la freccia solo sui campi select (form-field-select), non sui bottoni */
+.nf-field-element:has(select.ninja-forms-field.form-field-select)::after {
+    content: "";
+    position: absolute;
+    right: 1.5rem;      /* stessa idea del padding-right di sopra */
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 6px solid #0C75BB;       /* colore della freccia */
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    pointer-events: none;
+}
+
+/* Select Ninja Forms: stile personalizzato, senza freccia nativa */
+.nf-field-element select.ninja-forms-field.form-field-select {
+    width: 100%;
+    border-radius: 30px;
+    background-color: #F4F4F4;   /* sfondo bianco anche su Firefox */
+    color: #000000;              /* testo nero per contrasto */
+    padding: 1rem 3rem 1rem 1rem; /* spazio a destra per la freccia custom */
+    border: none;
+    box-sizing: border-box;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none;
+}
+
+/* Colori del menu a tendina e delle opzioni */
+.nf-field-element select.ninja-forms-field.form-field-select option {
+    background-color: #ffffff;  /* finestra di selezione bianca */
+    color: #000000;             /* testo nero di default */
+}
+
+.nf-field-element select.ninja-forms-field.form-field-select option:hover,
+.nf-field-element select.ninja-forms-field.form-field-select option:checked {
+    background-color: #0C75BB;  /* hover/selected blu */
+    color: #ffffff;             /* testo bianco */
+}
+
+.form-button{
+    border-radius: 30px;
+    background-color: #0C75BB;
+    padding: 1rem;
+    color: white;
+    width: 100% !important;
+    font-weight: 700;
+}
+
+.nf-field-label{
+    font-size: 16px;
+}
+
+.nf-form-fields-required{
+    font-size: 0; /* nasconde il testo originale */
+    margin-bottom: .5rem;
+}
+
+.nf-form-fields-required::after{
+    content: "I campi contrassegnati con * sono obbligatori.";
+    font-size: 16px; /* testo visibile */
+}
+
+.nf-field-description{
+    font-size: 16px;
+}
+
+.label-right .nf-field-description{
+    margin-right: 0% !important;
+}
+
+/* @media (min-width: 768px) {
+    .nf-field-description{
+        white-space: nowrap !important;
+    }
+} */
+
+.field-wrap {
+    display: flex;
+    align-items: flex-start;
+}
+
+#nf-field-35-wrap{
+    display: flex;
+    align-items: center;
+}
+
+.nf-field-element{
+    font-size: 16px;
+}
+
+.nf-error-msg.nf-error-required-error{
+    font-size: 16px;
+}
+
+.nf-error-msg.nf-error-field-errors{
+    font-size: 16px;
+}
+
+.basic-button{
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-right: 45px;
+    padding-left: 45px;
+    border-radius: 100px;
+
+    a {
+        font-size: 20px !important;
+        font-weight: 700 !important;
+    }
+} 
+
+/* Hero home: colore specifico per il paragrafo del titolo desktop */
+.hero-title p {
+    color: rgba(254, 254, 254, 1);
+}
